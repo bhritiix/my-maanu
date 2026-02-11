@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Maanvik 💖</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ffb6d9, #ff69b4);
+      font-family: Comic Sans MS, cursive;
+      text-align: center;
+      overflow: hidden;
+      margin-top: 120px;
+      color: white;
+    }
+
+    h1 {
+      font-size: 45px;
+      text-shadow: 0 0 10px hotpink;
+    }
+
+    button {
+      background-color: white;
+      color: hotpink;
+      border: none;
+      padding: 15px 35px;
+      font-size: 18px;
+      margin: 15px;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .floating {
+      position: fixed;
+      font-size: 28px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Maanvik, will you be my Valentine? 💖⚽💩</h1>
+
+  <button onclick="yesClicked()">YES 💕</button>
+  <button id="noBtn" onclick="noClicked()">NO 😭</button>
+
+  <script>
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1 style="font-size:55px;">
+        YOU HAVE NO CHOICE 💖⚽💩
+        </h1>
+      `;
+    }
+
+    function noClicked() {
+      const noBtn = document.getElementById("noBtn");
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    }
+
+    function createFloating(symbol) {
+      const element = document.createElement("div");
+      element.className = "floating";
+      element.innerHTML = symbol;
+      element.style.left = Math.random() * window.innerWidth + "px";
+      element.style.top = window.innerHeight + "px";
+      document.body.appendChild(element);
+
+      setTimeout(() => {
+        element.remove();
+      }, 6000);
+    }
+
+    // Hearts
+    setInterval(() => createFloating("💗"), 500);
+
+    // Footballs
+    setInterval(() => createFloating("⚽"), 800);
+
+    // Poop emojis
+    setInterval(() => createFloating("💩"), 1100);
+
+  </script>
+
+</body>
+</html>
